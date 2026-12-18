@@ -1,0 +1,29 @@
+# Never send credentials, local databases, or runtime state to the image build.
+.git
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.venv
+backend/data
+backend/.ruff_cache
+backend/.pytest_cache
+backend/__pycache__
+backend/**/*.py[cod]
+
+# Generated dependencies and frontend build artifacts are rebuilt in Docker.
+node_modules
+frontend/node_modules
+frontend/dist
+frontend/*.tsbuildinfo
+frontend/.vite
+
+# Local artifacts and test output.
+*.db
+*.sqlite
+*.sqlite3
+*.log
+coverage
+build
+out
+__pycache__
