@@ -1,7 +1,7 @@
 """Modelos ORM — esquema completo multiusuario (SaaS-ready)."""
 
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime
 
 from sqlalchemy import (
     Boolean,
@@ -15,6 +15,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from ..core.time import utc_now_naive
 from ..db.session import Base
 
 
@@ -23,7 +24,8 @@ def _uid() -> str:
 
 
 def _now() -> datetime:
-    return datetime.now(timezone.utc)
+    """UTC sin zona horaria para columnas SQL TIMESTAMP WITHOUT TIME ZONE."""
+    return utc_now_naive()
 
 
 class User(Base):
@@ -254,7 +256,9 @@ class SupplierCatalogItem(Base):
     name: Mapped[str] = mapped_column(String(300), index=True)
     category: Mapped[str] = mapped_column(String(30), default="perros")
     supplier_cost_clp: Mapped[int] = mapped_column(Integer, default=0)
-    supplier_shipping_clp: Mapped[int | None] = mapped_column(Integer, nullable=True, default=None)
+    supplier_shipping_clp: Mapped[int | None] = mapped_column(
+        Integer, nullable=True, default=None
+    )
     stock: Mapped[int | None] = mapped_column(Integer, nullable=True)
     dispatch_days: Mapped[int | None] = mapped_column(Integer, nullable=True)
     source_url: Mapped[str] = mapped_column(Text, default="")

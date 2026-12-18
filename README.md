@@ -40,7 +40,7 @@ Para modificar la interfaz, instala Node.js 20+ y npm; desde `frontend`, ejecuta
 
 ## Vista previa gratuita en Render
 
-El proyecto incluye `Dockerfile`, `.dockerignore` y `render.yaml` para una **prueba gratuita** que sirve frontend y backend juntos con PostgreSQL. El servicio gratuito puede dormir y la base de datos gratuita vence a los 30 días; úsalo solo con datos de prueba. Los detalles están en `docs/DEPLOYMENT.md`. No se ha creado ni publicado ningún servicio de Render.
+El proyecto incluye `Dockerfile`, `.dockerignore` y `render.yaml` para una **prueba gratuita** que sirve frontend y backend juntos con PostgreSQL. El servicio web y la base de datos Free ya fueron creados en Render; la última comprobación pública previa a este parche respondió `status: ok` en `/api/health`. El servicio gratuito puede dormir y la base de datos gratuita vence a los 30 días; úsalo solo con datos de prueba. Los detalles están en `docs/DEPLOYMENT.md`. Esta corrección de timestamps todavía debe subirse y desplegarse para verificarla contra el PostgreSQL remoto.
 
 ## Pruebas
 
@@ -61,12 +61,13 @@ npm run build
 
 ## Estado de verificación más reciente
 
-- Backend: `ruff check src tests`, `black --check tests/test_config.py tests/test_health_auth.py`, `python -m compileall -q src tests` y `pytest -q` → 44 pruebas pasaron; exit code 0.
+- Backend en Python 3.13: Ruff, Black, `compileall` y `pytest -q` → 47 pruebas pasaron; exit code 0.
 - Frontend: `npm run build` → exit code 0.
-- E2E real con Chromium contra FastAPI local: registro, sesión tras recargar, navegación a Conexiones y respuesta HEAD 200 en `/api/health` para UptimeRobot; cero errores de consola, página o red.
-- `render.yaml` se parseó y se comprobaron los recursos gratuitos, la referencia a PostgreSQL, el health check y la ausencia de secretos literales.
-- Docker no está instalado en este entorno: no se pudo construir la imagen ni probar el despliegue real en Render. `VERIFICACIÓN REAL PENDIENTE` para el contenedor y el hosting.
-- No se hicieron llamadas reales a Mercado Libre, Dropi, Instagram ni Facebook; falta configurar credenciales y despliegue.
+- E2E local con Chromium, FastAPI y SQLite persistente: registro, inicio de sesión, `/api/auth/me`, recarga del Dashboard, GET/HEAD `/api/health`, importación del catálogo y creación/actualización de filtros; sin errores de consola, página, red ni HTTP.
+- Persistencia local verificada: `created_at`, `imported_at` y `updated_at` se almacenan como UTC sin zona, compatibles con las columnas PostgreSQL `TIMESTAMP WITHOUT TIME ZONE` existentes.
+- La configuración SQLAlchemy usa `hide_parameters=True` para no incluir valores enlazados (por ejemplo, emails o hashes) en el log de parámetros; hay prueba de regresión.
+- El traceback de Render identificó el desajuste de timezone con `asyncpg`. El arreglo local está probado en SQLite, pero aún requiere commit y redeploy; no se ha probado contra el PostgreSQL remoto: `VERIFICACIÓN REAL PENDIENTE`.
+- Este entorno no tiene servidor PostgreSQL ni Docker; no se probaron conexiones reales con proveedores externos ni Mercado Libre, Dropi, Instagram o Facebook.
 - El archivo `.bat` de Windows tampoco se pudo ejecutar físicamente en Windows aquí.
 
 ## Seguridad

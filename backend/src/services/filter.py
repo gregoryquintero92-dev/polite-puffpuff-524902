@@ -1,13 +1,13 @@
 """Filtro personalizado: comisiones razonables, precio tope, tendencia y enlaces verificables."""
 
 import json
-from datetime import datetime, timezone
 from typing import Any
 
 import httpx
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from ..core.time import utc_now_naive
 from ..models.orm import FilterConfig
 
 DEFAULT_RULES: dict[str, Any] = {
@@ -40,12 +40,10 @@ async def save_rules(session: AsyncSession, user_id: str, rules: dict) -> dict:
     )
     if cfg:
         cfg.rules = json.dumps(merged, ensure_ascii=False)
-        cfg.updated_at = datetime.now(timezone.utc)
+        cfg.updated_at = utc_now_naive()
     else:
         session.add(
-            FilterConfig(
-                user_id=user_id, rules=json.dumps(merged, ensure_ascii=False)
-            )
+            FilterConfig(user_id=user_id, rules=json.dumps(merged, ensure_ascii=False))
         )
     await session.commit()
     return merged

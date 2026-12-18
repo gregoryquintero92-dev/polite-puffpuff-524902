@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.16.1] — Timestamps UTC compatibles con PostgreSQL
+
+- Convierte las marcas de tiempo generadas por YAZ a UTC sin zona horaria al persistir en columnas `TIMESTAMP WITHOUT TIME ZONE` ya existentes.
+- Aplica a registros, importación de catálogo y actualización de filtros; no requiere alterar el esquema de la base.
+- Configura SQLAlchemy con `hide_parameters=True` para evitar imprimir valores enlazados en parámetros SQL y añade una prueba de regresión.
+- Verificación local: 47 pruebas backend, Ruff, Black, compileall, build Vite y E2E Chromium con SQLite persistente pasan; el flujo local valida registro e inicio de sesión.
+- La validación final contra el PostgreSQL de Render queda pendiente de subir y desplegar esta corrección.
+
 ## [0.16.0] — Vista previa gratuita en Render
 
 - Añade Dockerfile multi-stage para compilar Vite y servir frontend/API desde FastAPI en el mismo origen.

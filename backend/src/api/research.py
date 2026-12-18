@@ -1,6 +1,5 @@
 """API de investigación de afiliados y comparación de dropshipping."""
 
-from datetime import datetime, timezone
 from typing import Annotated, Any, Literal
 
 import httpx
@@ -9,10 +8,16 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from ..core.time import utc_now_naive
 from ..db.session import get_session
 from ..models.orm import SupplierCatalogItem
 from ..services.pet_dropshipping import compare_pet_product
-from ..services.research import live_search_store, list_inbox, list_products, run_research
+from ..services.research import (
+    live_search_store,
+    list_inbox,
+    list_products,
+    run_research,
+)
 from .auth import CurrentUser
 
 router = APIRouter(prefix="/research", tags=["research"])
@@ -180,7 +185,7 @@ async def import_pet_catalog(
             )
             session.add(row)
         row.category = item.category
-        row.imported_at = datetime.now(timezone.utc)
+        row.imported_at = utc_now_naive()
         row.supplier_cost_clp = item.supplier_cost_clp
         row.supplier_shipping_clp = item.supplier_shipping_clp
         row.stock = item.stock
@@ -198,7 +203,9 @@ async def delete_pet_catalog_item(
 ) -> dict[str, bool]:
     item = await session.get(SupplierCatalogItem, item_id)
     if not item or item.user_id != user.id:
-        raise HTTPException(status_code=404, detail="Producto de proveedor no encontrado.")
+        raise HTTPException(
+            status_code=404, detail="Producto de proveedor no encontrado."
+        )
     await session.delete(item)
     await session.commit()
     return {"ok": True}
