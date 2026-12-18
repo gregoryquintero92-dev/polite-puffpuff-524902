@@ -1,0 +1,30 @@
+# Render preview only. Free web services sleep when idle and free Postgres expires.
+services:
+  - type: web
+    name: yaz-affiliate-ai-preview
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeploy: false
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: yaz-affiliate-ai-preview-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "120"
+      - key: AUTONOMY_MODE
+        value: assisted
+
+databases:
+  - name: yaz-affiliate-ai-preview-db
+    databaseName: yaz_preview
+    plan: free
+    region: oregon
