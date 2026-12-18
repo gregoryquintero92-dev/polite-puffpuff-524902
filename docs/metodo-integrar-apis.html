@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Método para integrar APIs a YAZ AFFILIATE AI</title>
+<style>
+  :root{
+    --gold:#d4af37; --gold-2:#f0d98c; --ink:#0b0b0f; --ink-2:#14141c;
+    --paper:#ffffff; --text:#1a1a22; --muted:#5b5b66; --line:#e6e2d6;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    color:var(--text); background:var(--paper); line-height:1.55;
+  }
+  .wrap{max-width:900px; margin:0 auto; padding:40px 32px 80px}
+  header.hero{
+    background:linear-gradient(135deg,#0b0b0f 0%,#1c1a12 60%,#2a2410 100%);
+    color:#fff; border-radius:18px; padding:38px 34px; margin-bottom:34px;
+    border:1px solid #3a3418;
+  }
+  .hero h1{font-size:30px; margin:0 0 8px; letter-spacing:.3px;
+    background:linear-gradient(90deg,#f0d98c,#d4af37); -webkit-background-clip:text;
+    background-clip:text; color:transparent;}
+  .hero p{margin:0; color:#cfc7a8; font-size:15px}
+  .badge{display:inline-block; margin-top:16px; font-size:12px; letter-spacing:1px;
+    text-transform:uppercase; color:#0b0b0f; background:linear-gradient(90deg,#f0d98c,#d4af37);
+    padding:5px 12px; border-radius:999px; font-weight:700}
+  h2{font-size:21px; margin:38px 0 6px; color:#111}
+  h2 .num{color:var(--gold); font-weight:800; margin-right:8px}
+  .lead{color:var(--muted); margin:0 0 16px; font-size:14.5px}
+  details{
+    border:1px solid var(--line); border-radius:12px; margin:12px 0;
+    padding:0; overflow:hidden; background:#fff;
+  }
+  details[open]{box-shadow:0 6px 22px rgba(0,0,0,.06)}
+  summary{
+    cursor:pointer; padding:15px 18px; font-weight:700; list-style:none;
+    display:flex; align-items:center; gap:10px; background:#faf8f0;
+    border-bottom:1px solid transparent;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸"; color:var(--gold); transition:transform .15s}
+  details[open] summary::before{transform:rotate(90deg)}
+  .body{padding:16px 20px 20px}
+  ol,ul{margin:8px 0 8px 20px; padding:0}
+  li{margin:6px 0}
+  .step{display:flex; gap:12px; margin:12px 0}
+  .step .dot{flex:0 0 26px; height:26px; border-radius:50%;
+    background:linear-gradient(135deg,#f0d98c,#d4af37); color:#0b0b0f;
+    font-weight:800; display:flex; align-items:center; justify-content:center; font-size:13px}
+  .step .txt{flex:1}
+  code,.mono{font-family:Consolas,"Courier New",monospace; background:#f4f1e6;
+    padding:2px 7px; border-radius:6px; font-size:13px; color:#7a5c00}
+  .copy{
+    display:inline-block; margin-left:8px; cursor:pointer; border:1px solid var(--gold);
+    background:#fff; color:#7a5c00; border-radius:7px; padding:1px 8px; font-size:12px;
+    font-weight:700;
+  }
+  .copy:active{background:var(--gold); color:#0b0b0f}
+  a{color:#8a6d00; word-break:break-all}
+  .note{background:#fbf7e8; border-left:4px solid var(--gold); padding:10px 14px;
+    border-radius:8px; font-size:13.5px; margin:12px 0; color:#4a4230}
+  .check{list-style:none; margin-left:0}
+  .check li{display:flex; gap:10px; align-items:flex-start}
+  .box{flex:0 0 18px; height:18px; border:2px solid var(--gold); border-radius:4px;
+    margin-top:2px; cursor:pointer}
+  .box.done{background:var(--gold)}
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.5px}
+  th,td{border:1px solid var(--line); padding:9px 11px; text-align:left}
+  th{background:#faf8f0}
+  .plat{border:1px solid var(--line); border-radius:14px; padding:4px 6px 10px; margin:18px 0}
+  .plat h3{margin:12px 14px 2px; font-size:17px}
+  .plat .tag{font-size:11px; text-transform:uppercase; letter-spacing:1px;
+    padding:3px 9px; border-radius:999px; font-weight:700; margin-left:8px}
+  .t-done{background:#e7f7ea; color:#1b7a33}
+  .t-pend{background:#fdf0e0; color:#a5621a}
+  footer{margin-top:50px; padding-top:20px; border-top:1px solid var(--line);
+    color:var(--muted); font-size:12.5px; text-align:center}
+  @media print{
+    body{background:#fff}
+    .wrap{max-width:100%; padding:0}
+    header.hero{border-radius:0}
+    details{page-break-inside:avoid}
+    .copy{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>Método para integrar APIs a YAZ AFFILIATE AI</h1>
+    <p>Guía paso a paso para conectar cada plataforma de afiliados desde la app.</p>
+    <span class="badge">Guía interactiva · YAZ AFFILIATE AI</span>
+  </header>
+
+  <p class="lead">Esta guía explica cómo obtener las credenciales de cada plataforma y dónde pegarlas en <b>YAZ → Conexiones</b>. Marca las casillas y despliega cada paso. Los botones <span class="copy" style="position:static">copiar</span> sirven en la versión web.</p>
+
+  <div class="note">Flujo general: <b>1)</b> entra a la plataforma → <b>2)</b> crea las credenciales/API → <b>3)</b> copia los valores → <b>4)</b> en YAZ ve a <b>Conexiones</b> → <b>5)</b> pega y pulsa <b>Probar y conectar</b>. Verde = conectado y verificado.</div>
+
+  <!-- HOTMART -->
+  <div class="plat">
+    <h3>1. Hotmart <span class="tag t-done">Verificado</span></h3>
+    <div class="body">
+      <details open>
+        <summary>Cómo obtener Client ID y Client Secret</summary>
+        <div class="body">
+          <div class="step"><div class="dot">1</div><div class="txt">Ve a <a href="https://developers.hotmart.com">https://developers.hotmart.com</a> e inicia sesión con tu cuenta Hotmart.</div></div>
+          <div class="step"><div class="dot">2</div><div class="txt">Entra a <b>Tools → Developer Credentials</b> (o <a href="https://app-vlc.hotmart.com/tools/credentials">app-vlc.hotmart.com/tools/credentials</a>).</div></div>
+          <div class="step"><div class="dot">3</div><div class="txt">Pulsa <b>Create Credential</b>, dale un nombre y confirma. Se generan <code>client_id</code>, <code>client_secret</code> y un <code>token</code> Basic.</div></div>
+          <div class="step"><div class="dot">4</div><div class="txt">Copia el <b>Client ID</b> y el <b>Client Secret</b>.</div></div>
+        </div>
+      </details>
+      <details>
+        <summary>Cómo conectarlo en YAZ</summary>
+        <div class="body">
+          <ol>
+            <li>Abre YAZ → <b>Conexiones</b>.</li>
+            <li>En <b>Conectar Hotmart</b> pega <b>Client ID</b> y <b>Client Secret</b>.</li>
+            <li>Pulsa <b>Probar y conectar Hotmart</b>. Debe mostrar <span class="tag t-done" style="margin:0">conectado ✅</span>.</li>
+          </ol>
+          <div class="note">El token de Hotmart dura ~48 h. Si en el futuro se pide refrescar, YAZ debe renovarlo automáticamente.</div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- MERCADOLIBRE -->
+  <div class="plat">
+    <h3>2. MercadoLibre <span class="tag t-pend">Pendiente token</span></h3>
+    <div class="body">
+      <details open>
+        <summary>Cómo obtener Access Token</summary>
+        <div class="body">
+          <div class="step"><div class="dot">1</div><div class="txt">Ve a <a href="https://developers.mercadolibre.com">https://developers.mercadolibre.com</a> e inicia sesión.</div></div>
+          <div class="step"><div class="dot">2</div><div class="txt">Crea una <b>Aplicación</b> en <b>Mis aplicaciones</b>.</div></div>
+          <div class="step"><div class="dot">3</div><div class="txt">Usa el <b>Playground / Generar token</b> para obtener un <code>Access Token</code> (empieza por <code>APP_USR-...</code>).</div></div>
+          <div class="step"><div class="dot">4</div><div class="txt">Copia el <b>Access Token</b>.</div></div>
+        </div>
+      </details>
+      <details>
+        <summary>Cómo conectarlo en YAZ</summary>
+        <div class="body">
+          <ol>
+            <li>YAZ → <b>Conexiones</b>.</li>
+            <li>En <b>Conectar MercadoLibre</b> pega el <b>Access Token</b>.</li>
+            <li>Pulsa <b>Probar y conectar</b>.</li>
+          </ol>
+          <div class="note">El token se verifica contra <code>users/me</code>. Si sale “token inválido”, regenera el token en MercadoLibre.</div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- CLICKBANK -->
+  <div class="plat">
+    <h3>3. ClickBank <span class="tag t-done">Verificado</span></h3>
+    <div class="body">
+      <details open>
+        <summary>Cómo obtener Developer Key, API Key y Nickname</summary>
+        <div class="body">
+          <div class="step"><div class="dot">1</div><div class="txt">Inicia sesión en <a href="https://accounts.clickbank.com/">https://accounts.clickbank.com/</a>.</div></div>
+          <div class="step"><div class="dot">2</div><div class="txt">Ve a <b>Settings → API Management</b> (<a href="https://accounts.clickbank.com/settings/api-management">enlace directo</a>).</div></div>
+          <div class="step"><div class="dot">3</div><div class="txt">En <b>Developer Keys</b> crea una clave nueva → copia el <code>DEV-...</code>.</div></div>
+          <div class="step"><div class="dot">4</div><div class="txt">En <b>Clerk/API Keys</b> añade un usuario con permiso de API → copia la <code>API-...</code>.</div></div>
+          <div class="step"><div class="dot">5</div><div class="txt">Tu <b>Nickname</b> es tu usuario de cuenta (5–10 letras/números, p. ej. <code>myacct</code>), visible en la cabecera del panel.</div></div>
+        </div>
+      </details>
+      <details>
+        <summary>Cómo conectarlo en YAZ</summary>
+        <div class="body">
+          <ol>
+            <li>YAZ → <b>Conexiones → Conectar ClickBank</b>.</li>
+            <li>Pega <b>Developer Key</b>, <b>API Key</b> y <b>Nickname</b>.</li>
+            <li>Pulsa <b>Probar y conectar ClickBank</b>.</li>
+          </ol>
+          <div class="note">YAZ verifica el par de claves contra <code>quickstats/count</code>. Si falla, revisa que ambas claves sean del mismo usuario y que el usuario tenga permiso de API.</div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- ALIEXPRESS -->
+  <div class="plat">
+    <h3>4. AliExpress Affiliate <span class="tag t-pend">Próximamente</span></h3>
+    <div class="body">
+      <details open>
+        <summary>Cómo obtener App Key / Secret y Tracking ID</summary>
+        <div class="body">
+          <div class="step"><div class="dot">1</div><div class="txt">Regístrate en <a href="https://portals.aliexpress.com/">https://portals.aliexpress.com/</a> (Portals de afiliados).</div></div>
+          <div class="step"><div class="dot">2</div><div class="txt">Crea una <b>App</b> en la sección de desarrolladores → copia <code>App Key</code> y <code>App Secret</code>.</div></div>
+          <div class="step"><div class="dot">3</div><div class="txt">Copia tu <b>Tracking ID</b> (identificador de afiliado).</div></div>
+        </div>
+      </details>
+      <details>
+        <summary>Cómo conectarlo (cuando esté activo)</summary>
+        <div class="body"><ol><li>YAZ → <b>Conexiones → Conectar AliExpress</b>.</li><li>Pega App Key, App Secret y Tracking ID.</li><li>Pulsa <b>Probar y conectar</b>.</li></ol></div>
+      </details>
+    </div>
+  </div>
+
+  <!-- AMAZON -->
+  <div class="plat">
+    <h3>5. Amazon Associates <span class="tag t-pend">Requiere aprobación</span></h3>
+    <div class="body">
+      <details open>
+        <summary>Cómo obtener credenciales</summary>
+        <div class="body">
+          <div class="step"><div class="dot">1</div><div class="txt">Regístrate en <a href="https://affiliate-program.amazon.com">https://affiliate-program.amazon.com</a>.</div></div>
+          <div class="step"><div class="dot">2</div><div class="txt">Necesitas una cuenta aprobada (suelen pedir unas ventas iniciales).</div></div>
+          <div class="step"><div class="dot">3</div><div class="txt">En <b>Tools → Product Advertising API</b> obtén <code>Access Key</code>, <code>Secret Key</code> y <code>Associate Tag</code>.</div></div>
+        </div>
+      </details>
+      <details>
+        <summary>Cómo conectarlo (cuando esté activo)</summary>
+        <div class="body"><ol><li>YAZ → <b>Conexiones → Conectar Amazon</b>.</li><li>Pega Access Key, Secret Key y Associate Tag.</li><li>Pulsa <b>Probar y conectar</b>.</li></ol></div>
+      </details>
+    </div>
+  </div>
+
+  <!-- TIKTOK -->
+  <div class="plat">
+    <h3>6. TikTok Shop / Affiliate <span class="tag t-pend">Depende de región</span></h3>
+    <div class="body">
+      <details open>
+        <summary>Cómo obtener credenciales</summary>
+        <div class="body">
+          <div class="step"><div class="dot">1</div><div class="txt">Entra a <a href="https://seller-us.tiktok.com">https://seller-us.tiktok.com</a> (o el portal de tu país).</div></div>
+          <div class="step"><div class="dot">2</div><div class="txt">Solicita acceso a <b>Affiliate / Open API</b> en el centro de desarrolladores.</div></div>
+          <div class="step"><div class="dot">3</div><div class="txt">Copia <code>App ID</code> y <code>Secret</code> cuando se apruebe.</div></div>
+        </div>
+      </details>
+      <details>
+        <summary>Cómo conectarlo (cuando esté activo)</summary>
+        <div class="body"><ol><li>YAZ → <b>Conexiones → Conectar TikTok</b>.</li><li>Pega App ID y Secret.</li><li>Pulsa <b>Probar y conectar</b>.</li></ol></div>
+      </details>
+    </div>
+  </div>
+
+  <h2><span class="num">✓</span> Lista de verificación final</h2>
+  <ul class="check">
+    <li><span class="box" onclick="this.classList.toggle('done')"></span> Hotmart conectado (Client ID + Secret)</li>
+    <li><span class="box" onclick="this.classList.toggle('done')"></span> MercadoLibre conectado (Access Token)</li>
+    <li><span class="box" onclick="this.classList.toggle('done')"></span> ClickBank conectado (DEV + API + Nickname)</li>
+    <li><span class="box" onclick="this.classList.toggle('done')"></span> AliExpress conectado (App Key + Secret + Tracking)</li>
+    <li><span class="box" onclick="this.classList.toggle('done')"></span> Amazon conectado (Access + Secret + Tag)</li>
+    <li><span class="box" onclick="this.classList.toggle('done')"></span> TikTok conectado (App ID + Secret)</li>
+  </ul>
+
+  <div class="note">Consejo: empieza por <b>ClickBank</b> y <b>AliExpress</b> (gratis y sin aprobación). Deja Amazon y TikTok como “pendientes” hasta tener la aprobación. Así el robot tiene 4 fuentes reales sin gastar.</div>
+
+  <footer>
+    YAZ AFFILIATE AI · Método para integrar APIs · Documento interactivo generado para el propietario.
+  </footer>
+</div>
+</body>
+</html>

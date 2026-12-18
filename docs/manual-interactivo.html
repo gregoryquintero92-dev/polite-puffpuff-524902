@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>YAZ AFFILIATE AI — Manual Interactivo</title>
+<style>
+  @page { size: A4; margin: 18mm 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1b1b1f;
+    background: #fbf8f1;
+    line-height: 1.5;
+    font-size: 11.5px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; color: #0a0a0c; }
+  h1 { font-size: 30px; margin: 0 0 4px; }
+  h2 { font-size: 19px; border-bottom: 2px solid #d4a94a; padding-bottom: 4px; margin-top: 26px; color: #7a5a12; }
+  h3 { font-size: 14px; color: #a87a22; margin-top: 16px; }
+  a { color: #a87a22; text-decoration: none; }
+  code { background: #f0e9d8; padding: 1px 4px; border-radius: 4px; font-size: 10.5px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  th, td { border: 1px solid #e2d6b8; padding: 5px 7px; text-align: left; vertical-align: top; font-size: 10.5px; }
+  th { background: #f3ead3; color: #5c4410; }
+  .cover { text-align: center; padding: 60px 0 30px; border-bottom: 3px solid #d4a94a; margin-bottom: 20px; }
+  .cover .sub { color: #a87a22; letter-spacing: 2px; text-transform: uppercase; font-size: 12px; }
+  .badge { display: inline-block; background: #0a0a0c; color: #e0bd6d; padding: 3px 10px; border-radius: 999px; font-size: 10px; margin-top: 10px; }
+  .toc a { display: block; padding: 2px 0; }
+  .toc .l2 { padding-left: 16px; font-size: 10.5px; color: #555; }
+  .note { background: #f7efdb; border-left: 4px solid #d4a94a; padding: 8px 12px; margin: 10px 0; border-radius: 6px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card { background: #fff; border: 1px solid #e2d6b8; border-radius: 10px; padding: 10px 12px; }
+  .ok { color: #2e7d32; font-weight: 600; }
+  .warn { color: #b26a00; font-weight: 600; }
+  ul { margin: 6px 0 6px 18px; padding: 0; }
+  li { margin: 2px 0; }
+  .pagebreak { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="sub">Autonomous Affiliate Commerce &amp; Marketing Intelligence Platform</div>
+  <h1>YAZ AFFILIATE AI</h1>
+  <p>Manual interactivo y documentación técnica completa</p>
+  <span class="badge">MVP · v0.12 · FASES 1-12 completadas</span>
+  <p style="margin-top:18px;color:#555">D:\Proyectos\yaz-affiliate-ai · Windows 11 · Sin Docker</p>
+</div>
+
+<div class="toc">
+  <h2 style="border:none;margin-top:0">Índice navegable</h2>
+  <a href="#resumen">1. Resumen ejecutivo</a>
+  <a href="#vision">2. Visión y principios</a>
+  <a href="#arquitectura">3. Arquitectura general</a>
+  <a href="#stack">4. Stack tecnológico</a>
+  <a href="#estructura">5. Estructura del proyecto</a>
+  <a href="#modelos">6. Modelo de datos</a>
+  <a href="#api">7. API REST (endpoints)</a>
+  <a class="l2" href="#api-auth">7.1 Auth</a>
+  <a class="l2" href="#api-dash">7.2 Dashboard</a>
+  <a class="l2" href="#api-acc">7.3 Cuentas</a>
+  <a class="l2" href="#api-int">7.4 Integraciones</a>
+  <a class="l2" href="#api-res">7.5 Investigación</a>
+  <a class="l2" href="#api-agen">7.6 Agentes</a>
+  <a class="l2" href="#api-cre">7.7 Creative Studio</a>
+  <a class="l2" href="#api-pub">7.8 Publicaciones</a>
+  <a class="l2" href="#api-ana">7.9 Analítica</a>
+  <a class="l2" href="#api-aut">7.10 Automatización</a>
+  <a href="#agentes">8. Agentes de IA (10)</a>
+  <a href="#integraciones">9. Integraciones y capacidades</a>
+  <a href="#seguridad">10. Seguridad</a>
+  <a href="#autonomia">11. Autonomía y automatización</a>
+  <a href="#frontend">12. Frontend (20 secciones)</a>
+  <a href="#fases">13. Fases de desarrollo</a>
+  <a href="#decisiones">14. Decisiones de ingeniería</a>
+  <a href="#instalacion">15. Instalación y arranque</a>
+  <a href="#despliegue">16. Despliegue</a>
+  <a href="#pruebas">17. Pruebas</a>
+  <a href="#limites">18. Límites y no-fachadas</a>
+</div>
+
+<div class="pagebreak"></div>
+<h2 id="resumen">1. Resumen ejecutivo</h2>
+<p>YAZ AFFILIATE AI es una plataforma local (y preparada para SaaS) de investigación comercial, marketing de afiliados y automatización de ventas. Encuentra productos con potencial, evalúa oportunidades con scoring explicable, genera contenido promocional, lo prepara para publicar en canales autorizados, mide conversiones y optimiza resultados con la menor intervención humana posible.</p>
+<div class="note"><b>Estado:</b> MVP vertical funcional. Backend real + frontend conectado + base de datos + 10 agentes + automatización con kill switch. <span class="ok">26 tests en verde</span>, lint limpio, build OK. Sin fachadas: nada simulado se presenta como terminado.</div>
+
+<h2 id="vision">2. Visión y principios</h2>
+<ul>
+  <li>Funcionalidad real, no prototipos estáticos ni simulaciones.</li>
+  <li>Autonomía con límites: modos asistido / supervisado / autónomo + interruptor de emergencia.</li>
+  <li>Nunca gasta dinero ni publica sin autorización (no existe ruta de pago).</li>
+  <li>Integraciones por mecanismos oficiales; adaptadores con ficha de capacidades reales.</li>
+  <li>Trazabilidad total (auditoría) y separación entre datos de prueba y reales.</li>
+  <li>Multiusuario y aislamiento de cuentas desde el diseño (SaaS-ready).</li>
+  <li>Funciona en local y online, sin Docker, priorizando ligeros (8 GB RAM, i3-N305).</li>
+</ul>
+
+<h2 id="arquitectura">3. Arquitectura general</h2>
+<pre style="background:#0a0a0c;color:#e8e6e1;padding:12px;border-radius:10px;font-size:10px;overflow:auto">frontend (React/TS/Vite, 5174)
+        │  HTTP/JSON (/api)
+        ▼
+backend (FastAPI, 8000)
+  ├─ api/         routers por dominio
+  ├─ core/        config, logging, security (JWT), crypto (Fernet), audit
+  ├─ db/          SQLAlchemy async + SQLite (dev) / PostgreSQL (prod)
+  ├─ models/      ORM multiusuario
+  ├─ ai/          adaptadores intercambiables (ollama, openai-compat)
+  ├─ agents/      10 agentes
+  ├─ integrations/ conectores + ficha de capacidades
+  ├─ automation/  cola ligera + reglas + kill switch
+  └─ services/    scoring, research, creative, publishing, analytics
+        │
+        ▼
+   BD (SQLite/PostgreSQL) + Ollama + APIs externas</pre>
+
+<h2 id="stack">4. Stack tecnológico</h2>
+<table>
+<tr><th>Capa</th><th>Tecnologías</th></tr>
+<tr><td>Frontend</td><td>React 18, TypeScript, Vite 5, Tailwind 3 (tema Luxury Dark Gold)</td></tr>
+<tr><td>Backend</td><td>Python 3.12, FastAPI, Pydantic v2, SQLAlchemy 2 async</td></tr>
+<tr><td>Datos</td><td>SQLite (dev) + aiosqlite / PostgreSQL + asyncpg (prod)</td></tr>
+<tr><td>IA</td><td>Ollama local (qwen2.5:1.5b) + ranuras OpenAI-compatibles/Cloudflare</td></tr>
+<tr><td>Seguridad</td><td>JWT HS256, bcrypt, Fernet (credenciales), auditoría</td></tr>
+<tr><td>Calidad</td><td>pytest, pytest-asyncio, ruff, black, mypy</td></tr>
+</table>
+
+<h2 id="estructura">5. Estructura del proyecto</h2>
+<pre style="background:#f0e9d8;padding:12px;border-radius:10px;font-size:10px;overflow:auto">yaz-affiliate-ai/
+├─ backend/
+│  ├─ src/{core,db,models,api,ai,agents,integrations,automation,services}
+│  ├─ tests/ (8 archivos de prueba)
+│  └─ requirements.txt, pyproject.toml
+├─ frontend/
+│  ├─ src/{components,pages,lib,styles}
+│  └─ package.json, vite.config.ts, tailwind.config.js
+├─ docs/ (ARCHITECTURE, DECISIONS, ROADMAP, SECURITY, INTEGRATIONS, API, INSTALLATION, DEPLOYMENT)
+├─ .env.example, .env.production.example
+├─ Iniciar YAZ AFFILIATE AI.bat
+└─ README.md, CHANGELOG.md</pre>
+
+<div class="pagebreak"></div>
+<h2 id="modelos">6. Modelo de datos</h2>
+<p>15 modelos ORM con aislamiento por <code>user_id</code>. SQLite en desarrollo; PostgreSQL en producción sin reescribir.</p>
+<table>
+<tr><th>Modelo</th><th>Propósito</th><th>Campos clave</th></tr>
+<tr><td>User</td><td>Usuario/rol</td><td>email, hashed_password, role (owner/admin/member)</td></tr>
+<tr><td>Account</td><td>Cuenta conectada</td><td>platform, status, credentials_enc (Fernet)</td></tr>
+<tr><td>Product</td><td>Producto investigado</td><td>platform, price, commission_pct, score, status</td></tr>
+<tr><td>AffiliateLink</td><td>Enlace de afiliado</td><td>original_url, affiliate_url, status</td></tr>
+<tr><td>Campaign</td><td>Campaña</td><td>name, product_id, channel, budget, status</td></tr>
+<tr><td>Creative</td><td>Creatividad</td><td>campaign_id, kind, content, status</td></tr>
+<tr><td>Post</td><td>Publicación</td><td>channel, scheduled_at, status, external_ref</td></tr>
+<tr><td>Click</td><td>Clic</td><td>link_id, post_id</td></tr>
+<tr><td>Conversion</td><td>Conversión (dedup)</td><td>link_id, external_ref ÚNICO, commission_est, status</td></tr>
+<tr><td>Commission</td><td>Comisión</td><td>conversion_id, amount, status</td></tr>
+<tr><td>Expense</td><td>Gasto</td><td>kind, amount, note</td></tr>
+<tr><td>Automation</td><td>Automatización</td><td>name, mode, enabled, rules</td></tr>
+<tr><td>Approval</td><td>Aprobación</td><td>action, payload, status</td></tr>
+<tr><td>AuditEvent</td><td>Auditoría</td><td>action, detail</td></tr>
+<tr><td>Task</td><td>Cola ligera</td><td>kind, payload, status, attempts</td></tr>
+</table>
+
+<div class="pagebreak"></div>
+<h2 id="api">7. API REST (endpoints)</h2>
+<p>Base: <code>http://127.0.0.1:8000/api</code>. Documentación interactiva en <code>/docs</code>. Autenticación por <code>Authorization: Bearer &lt;token&gt;</code>.</p>
+
+<h3 id="api-auth">7.1 Auth</h3>
+<table>
+<tr><th>Método</th><th>Ruta</th><th>Descripción</th></tr>
+<tr><td>POST</td><td>/auth/register</td><td>Registro {email,password} → access_token (1ª cuenta = owner)</td></tr>
+<tr><td>POST</td><td>/auth/login</td><td>Login → access_token</td></tr>
+<tr><td>GET</td><td>/auth/me</td><td>Usuario actual (id, email, role)</td></tr>
+</table>
+
+<h3 id="api-dash">7.2 Dashboard</h3>
+<table>
+<tr><th>Método</th><th>Ruta</th><th>Descripción</th></tr>
+<tr><td>GET</td><td>/dashboard/summary</td><td>Agregados reales (productos, enlaces, conversiones, comisiones, tareas)</td></tr>
+<tr><td>GET</td><td>/health</td><td>Estado del sistema</td></tr>
+</table>
+
+<h3 id="api-acc">7.3 Cuentas conectadas</h3>
+<table>
+<tr><th>Método</th><th>Ruta</th><th>Descripción</th></tr>
+<tr><td>POST</td><td>/accounts</td><td>Crear cuenta {platform, external_id, credentials} (cifrado)</td></tr>
+<tr><td>GET</td><td>/accounts</td><td>Listar cuentas</td></tr>
+<tr><td>DELETE</td><td>/accounts/{id}</td><td>Eliminar cuenta</td></tr>
+</table>
+
+<h3 id="api-int">7.4 Integraciones</h3>
+<table>
+<tr><th>Método</th><th>Ruta</th><th>Descripción</th></tr>
+<tr><td>GET</td><td>/integrations/capabilities</td><td>Ficha de capacidades reales por plataforma</td></tr>
+<tr><td>GET</td><td>/integrations/{platform}/status</td><td>Estado (not_connected hasta auth real)</td></tr>
+</table>
+
+<h3 id="api-res">7.5 Investigación</h3>
+<table>
+<tr><th>Método</th><th>Ruta</th><th>Descripción</th></tr>
+<tr><td>POST</td><td>/research/run</td><td>Puntúa candidatos y persiste (source=test identificado)</td></tr>
+<tr><td>GET</td><td>/research/products</td><td>Productos ordenados por score</td></tr>
+</table>
+
+<h3 id="api-agen">7.6 Agentes</h3>
+<table>
+<tr><th>Método</th><th>Ruta</th><th>Descripción</th></tr>
+<tr><td>GET</td><td>/agents</td><td>Lista de 10 agentes</td></tr>
+<tr><td>POST</td><td>/agents/{key}/run</td><td>Ejecuta agente con traza real (auditoría + tarea)</td></tr>
+</table>
+
+<h3 id="api-cre">7.7 Creative Studio</h3>
+<table>
+<tr><th>Método</th><th>Ruta</th><th>Descripción</th></tr>
+<tr><td>POST</td><td>/creative/generate</td><td>Genera copy (IA o plantilla) con divulgación</td></tr>
+<tr><td>GET</td><td>/creative</td><td>Creatividades generadas</td></tr>
+</table>
+
+<h3 id="api-pub">7.8 Publicaciones</h3>
+<table>
+<tr><th>Método</th><th>Ruta</th><th>Descripción</th></tr>
+<tr><td>POST</td><td>/publish/prepare</td><td>Paquete asistido (texto+enlace)</td></tr>
+<tr><td>GET</td><td>/publish</td><td>Publicaciones preparadas</td></tr>
+<tr><td>PATCH</td><td>/publish/{id}</td><td>Marcar estado (published, etc.)</td></tr>
+</table>
+
+<h3 id="api-ana">7.9 Analítica</h3>
+<table>
+<tr><th>Método</th><th>Ruta</th><th>Descripción</th></tr>
+<tr><td>GET</td><td>/analytics/summary</td><td>Comisiones estimadas/pendientes/aprobadas/pagadas, gastos, neto</td></tr>
+</table>
+
+<h3 id="api-aut">7.10 Automatización</h3>
+<table>
+<tr><th>Método</th><th>Ruta</th><th>Descripción</th></tr>
+<tr><td>GET</td><td>/automation</td><td>Automatizaciones + estado kill switch</td></tr>
+<tr><td>POST</td><td>/automation</td><td>Crear automatización {name,mode,rules}</td></tr>
+<tr><td>PATCH</td><td>/automation/{id}</td><td>Activar/desactivar</td></tr>
+<tr><td>POST</td><td>/automation/run-once</td><td>Procesar cola (idempotente)</td></tr>
+<tr><td>POST</td><td>/automation/kill-switch</td><td>Activar/desactivar emergencia (solo owner)</td></tr>
+</table>
+
+<div class="pagebreak"></div>
+<h2 id="agentes">8. Agentes de IA (10)</h2>
+<table>
+<tr><th>#</th><th>Agente</th><th>Responsabilidad</th><th>LLM</th></tr>
+<tr><td>1</td><td>Trend Intelligence</td><td>Detecta tendencias (emergente/consolidada/saturada/pasajera)</td><td>Sí</td></tr>
+<tr><td>2</td><td>Affiliate Discovery</td><td>Productos con programa de afiliación real y enlaces válidos</td><td>Sí</td></tr>
+<tr><td>3</td><td>Product Intelligence</td><td>Scoring explicable de rentabilidad</td><td>No</td></tr>
+<tr><td>4</td><td>Market Strategy</td><td>Público, canal, calendario</td><td>Sí</td></tr>
+<tr><td>5</td><td>Creative Studio</td><td>Copy, guiones, variantes</td><td>Sí</td></tr>
+<tr><td>6</td><td>Publishing Engine</td><td>Distribución por canales autorizados</td><td>No</td></tr>
+<tr><td>7</td><td>Conversion Tracker</td><td>Clics, conversiones, comisiones atribuidas</td><td>No</td></tr>
+<tr><td>8</td><td>Revenue Optimizer</td><td>Campañas rentables/deficientes y mejoras</td><td>Sí</td></tr>
+<tr><td>9</td><td>Compliance Guardian</td><td>Reglas, divulgación, derechos; bloquea infracciones</td><td>No</td></tr>
+<tr><td>10</td><td>Financial Intelligence</td><td>Separa comisiones y gastos</td><td>No</td></tr>
+</table>
+<div class="note">Los agentes con LLM usan Ollama local; si no está disponible, devuelven salida determinista (nunca inventan datos).</div>
+
+<h2 id="integraciones">9. Integraciones y capacidades</h2>
+<table>
+<tr><th>Plataforma</th><th>API</th><th>OAuth</th><th>Webhooks</th><th>Estado</th></tr>
+<tr><td>Hotmart</td><td>Sí</td><td>Sí</td><td>Sí</td><td class="warn">not_connected</td></tr>
+<tr><td>MercadoLibre</td><td>Sí</td><td>Sí</td><td>Verificar</td><td class="warn">not_connected</td></tr>
+<tr><td>Amazon Associates</td><td>Verificar</td><td>Verificar</td><td>No</td><td class="warn">evaluar</td></tr>
+<tr><td>Impact</td><td>Sí</td><td>Verificar</td><td>Verificar</td><td class="warn">evaluar</td></tr>
+</table>
+<p><b>Regla:</b> ninguna plataforma se marca "conectada" hasta comprobar autenticación real. API de vendedores ≠ programa de afiliados (MercadoLibre).</p>
+
+<h2 id="seguridad">10. Seguridad</h2>
+<ul>
+  <li>Contraseñas <b>bcrypt</b>; sesiones <b>JWT HS256</b> con expiración.</li>
+  <li>Credenciales OAuth <b>cifradas en reposo</b> (Fernet derivado de SECRET_KEY).</li>
+  <li>Roles <b>owner/admin/member</b> + dependencia <code>require_role</code>.</li>
+  <li>Validación de entrada (Pydantic, EmailStr), CORS restringido.</li>
+  <li>Auditoría en archivo y tabla; secretos solo en backend.</li>
+</ul>
+
+<h2 id="autonomia">11. Autonomía y automatización</h2>
+<div class="grid">
+  <div class="card"><b>Asistido</b><br>La IA investiga y prepara; el propietario ejecuta.</div>
+  <div class="card"><b>Supervisado</b><br>Ejecuta lo autorizado; pide aprobación para el resto.</div>
+</div>
+<div class="grid" style="margin-top:10px">
+  <div class="card"><b>Autónomo</b><br>Opera dentro de límites estrictos y registra acciones.</div>
+  <div class="card"><b>Kill switch</b><br>Detiene todas las automatizaciones (solo owner).</div>
+</div>
+<p>Cola ligera (tabla <code>tasks</code>) con idempotencia por estado. <b>No existe código que pueda gastar dinero</b>.</p>
+
+<div class="pagebreak"></div>
+<h2 id="frontend">12. Frontend (20 secciones)</h2>
+<p>Tema <b>Luxury Dark Gold</b> (negro profundo, dorado champán, serif Playfair). Barra lateral + encabezado. Login persistente y cierre de sesión.</p>
+<table>
+<tr><th>Sección</th><th>Estado</th></tr>
+<tr><td>Dashboard</td><td class="ok">Datos reales</td></tr>
+<tr><td>Conexiones</td><td class="ok">Cuentas reales (cifradas)</td></tr>
+<tr><td>Inteligencia de tendencias, Explorador de productos, Oportunidades, Plataformas afiliadas, Gestor de enlaces, Creative Studio, Calendario, Publicaciones, Campañas, Conversiones, Comisiones, Finanzas, Agentes IA, Automatizaciones, Historial, Alertas, Configuración, Seguridad</td><td>Preparadas (estado honesto, sin cifras ficticias)</td></tr>
+</table>
+
+<h2 id="fases">13. Fases de desarrollo</h2>
+<table>
+<tr><th>Fase</th><th>Contenido</th><th>Estado</th></tr>
+<tr><td>1</td><td>Estructura + backend base + frontend base</td><td class="ok">Completada</td></tr>
+<tr><td>2</td><td>Base de datos completa + seguridad</td><td class="ok">Completada</td></tr>
+<tr><td>3</td><td>Interfaz principal (20 secciones)</td><td class="ok">Completada</td></tr>
+<tr><td>4</td><td>Conectores comerciales + capacidades</td><td class="ok">Completada</td></tr>
+<tr><td>5</td><td>Motor de investigación</td><td class="ok">Completada</td></tr>
+<tr><td>6</td><td>Agentes de IA</td><td class="ok">Completada</td></tr>
+<tr><td>7</td><td>Creative Studio</td><td class="ok">Completada</td></tr>
+<tr><td>8</td><td>Gestor de publicaciones</td><td class="ok">Completada</td></tr>
+<tr><td>9</td><td>Analítica y comisiones</td><td class="ok">Completada</td></tr>
+<tr><td>10</td><td>Automatización autónoma</td><td class="ok">Completada</td></tr>
+<tr><td>11</td><td>Pruebas integrales</td><td class="ok">Completada</td></tr>
+<tr><td>12</td><td>Preparación despliegue</td><td class="ok">Completada</td></tr>
+</table>
+
+<h2 id="decisiones">14. Decisiones de ingeniería</h2>
+<ul>
+  <li><b>D-002 MVP vertical:</b> una vertical (Hotmart Chile → 1 nicho → 1 canal → comisión real) antes de escalar.</li>
+  <li><b>D-003 Scoring determinista:</b> el LLM redacta, no decide inversiones.</li>
+  <li><b>D-004 Publicación asistida por diseño.</b></li>
+  <li><b>D-005 Pagos imposibles por diseño.</b></li>
+  <li><b>D-006 Tema Luxury Dark Gold.</b></li>
+  <li><b>D-007 Sin Docker</b> (SQLite + worker asyncio + Ollama).</li>
+</ul>
+
+<div class="pagebreak"></div>
+<h2 id="instalacion">15. Instalación y arranque</h2>
+<h3>Backend</h3>
+<pre style="background:#f0e9d8;padding:10px;border-radius:8px;font-size:10px">cd D:\Proyectos\yaz-affiliate-ai\backend
+.\.venv\Scripts\python.exe -m uvicorn src.main:app --host 127.0.0.1 --port 8000</pre>
+<h3>Frontend</h3>
+<pre style="background:#f0e9d8;padding:10px;border-radius:8px;font-size:10px">cd D:\Proyectos\yaz-affiliate-ai\frontend
+npm run dev   # http://localhost:5174</pre>
+<p>O usa el lanzador <code>Iniciar YAZ AFFILIATE AI.bat</code> en la raíz.</p>
+
+<h2 id="despliegue">16. Despliegue</h2>
+<ul>
+  <li><b>Local:</b> uvicorn + Vite (sin Docker).</li>
+  <li><b>Online:</b> gunicorn + UvicornWorker, PostgreSQL (asyncpg), nginx sirviendo <code>frontend/dist</code> y proxy <code>/api</code>.</li>
+  <li>HTTPS (certbot), <code>SECRET_KEY</code> fuerte, <code>CORS_ORIGINS</code> al dominio.</li>
+</ul>
+
+<h2 id="pruebas">17. Pruebas</h2>
+<p><b>26 tests en verde</b> cubriendo: health, auth (registro/login/me), cifrado, roles, cuentas, integraciones, investigación, agentes, creative, publicaciones, analítica, automatización, flujo completo, aislamiento multiusuario y deduplicación de conversiones.</p>
+<pre style="background:#f0e9d8;padding:10px;border-radius:8px;font-size:10px">cd backend
+.\.venv\Scripts\python.exe -m pytest -q</pre>
+
+<h2 id="limites">18. Límites y no-fachadas</h2>
+<ul>
+  <li>Nada simulado se presenta como terminado.</li>
+  <li>Integraciones requieren aprobación externa; adaptadores y modo test preparados.</li>
+  <li>Publicación automática solo con API oficial; si no, flujo asistido.</li>
+  <li>Sin gastos, sin pagos, sin publicaciones no autorizadas.</li>
+  <li>Datos de prueba siempre etiquetados (source=test).</li>
+</ul>
+
+<p style="margin-top:30px;text-align:center;color:#a87a22">YAZ AFFILIATE AI · Manual interactivo · MVP v0.12</p>
+
+</body>
+</html>

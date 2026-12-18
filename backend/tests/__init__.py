@@ -1,0 +1,1 @@
+"""Tests del backend YAZ AFFILIATE AI."""

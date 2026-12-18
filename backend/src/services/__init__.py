@@ -1,0 +1,1 @@
+"""Lógica de negocio (FASES 5-9)."""

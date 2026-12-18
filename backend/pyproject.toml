@@ -1,0 +1,22 @@
+[project]
+name = "yaz-affiliate-ai-backend"
+version = "0.1.0"
+description = "YAZ AFFILIATE AI — Backend (FastAPI + SQLAlchemy + agentes autónomos)"
+requires-python = ">=3.12"
+
+[tool.black]
+line-length = 88
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
