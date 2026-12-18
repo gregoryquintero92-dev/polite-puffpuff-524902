@@ -1,0 +1,41 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(212, 169, 74, 0.08), transparent 60%),
+    radial-gradient(900px 500px at 0% 110%, rgba(212, 169, 74, 0.05), transparent 55%),
+    #0a0a0c;
+  color: #e8e6e1;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.gold-text {
+  background: linear-gradient(90deg, #f6e7c1, #d4a94a, #a87a22);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.card {
+  @apply rounded-2xl border border-gold-500/15 bg-ink-800/60 backdrop-blur;
+  box-shadow: 0 10px 40px -20px rgba(212, 169, 74, 0.25);
+}
+
+.btn-gold {
+  @apply inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-gold-300 to-gold-500 px-5 py-2.5 font-semibold text-ink-900 transition hover:brightness-110;
+}
